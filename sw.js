@@ -3,13 +3,16 @@
    Versión de caché: actualiza este número
    cada vez que hagas cambios al código.
    ═══════════════════════════════════════════ */
-const CACHE_NAME = 'mundotec-v1';
+const CACHE_NAME = 'mundotec-v2';
 
 /* Archivos que se guardan en caché al instalar */
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './precios.html',
+  './notas.html',
+  './notas.css',
+  './notas.js',
   './styles.css',
   './Script.js',
   './manifest.json',

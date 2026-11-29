@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Tareas — Notas y Pendientes</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MundoTec">
+  <link rel="apple-touch-icon" href="assests/trabajando-en-casa.png">
+
+  <link rel="icon" type="image/png" href="assests/trabajando-en-casa.png">
+  <link rel="stylesheet" href="notas.css">
+  <script src="notas.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-content">
+        <nav class="nav-bar" aria-label="Navegación principal">
+          <a href="index.html" class="nav-link">← Gestión de Equipos</a>
+          <a href="precios.html" class="nav-link">🛠️ Tarifas y Productos</a>
+          <a href="notas.html" class="nav-link active">📝 Notas</a>
+        </nav>
+
+        <h1 class="header-title">📝 Gestión de Tareas</h1>
+        <p class="header-subtitle">Sistema de notas y pendientes</p>
+
+        <div class="header-stats">
+          <div class="stat-badge stat-completadas">
+            <span class="stat-label">Completadas</span>
+            <span class="stat-value" id="statCompletadas">0</span>
+          </div>
+          <div class="stat-badge stat-pendientes">
+            <span class="stat-label">Pendientes</span>
+            <span class="stat-value" id="statPendientes">0</span>
+          </div>
+          <div class="stat-badge stat-total">
+            <span class="stat-label">Total</span>
+            <span class="stat-value" id="statTotal">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="main-container">
+        <div class="acciones-superiores">
+          <button type="button" class="btn-nueva-tarea" id="btnNuevaTarea" onclick="abrirFormularioNueva()">
+            <span class="btn-nueva-tarea-icono">➕</span>
+            <span class="btn-nueva-tarea-texto">Nueva Tarea</span>
+          </button>
+        </div>
+
+        <div id="notasError" class="notas-error hidden" role="alert"></div>
+
+        <form id="formularioTarea" class="formulario-tarea hidden" onsubmit="manejarSubmitTarea(event)">
+          <div class="formulario-header">
+            <h2 class="formulario-titulo" id="formularioTitulo">➕ Nueva Tarea</h2>
+          </div>
+
+          <div class="formulario-body">
+            <div class="formulario-campo">
+              <label for="titulo" class="formulario-label">
+                Título <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="titulo"
+                name="titulo"
+                class="formulario-input"
+                placeholder="Ej: Revisar sistema de facturación"
+                required
+              >
+            </div>
+
+            <div class="formulario-campo">
+              <label for="descripcion" class="formulario-label">
+                Descripción
+              </label>
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                class="formulario-textarea"
+                placeholder="Detalles de la tarea..."
+                rows="4"
+              ></textarea>
+            </div>
+
+            <div class="formulario-campo">
+              <label for="tecnico" class="formulario-label">
+                Asignar a Técnico
+              </label>
+              <select id="tecnico" name="tecnico" class="formulario-select">
+                <option value="">Sin asignar</option>
+                <option value="Juan Granja">Juan Granja</option>
+                <option value="Kevin Rivas">Kevin Rivas</option>
+                <option value="Daniela Loaiza">Daniela Loaiza</option>
+                <option value="Tatiana Montoya">Tatiana Montoya</option>
+                <option value="Todos">Todos</option>
+              </select>
+            </div>
+
+            <div id="campoCompletada" class="formulario-campo formulario-checkbox hidden">
+              <label class="checkbox-label">
+                <input
+                  type="checkbox"
+                  id="completada"
+                  name="completada"
+                  class="checkbox-input"
+                >
+                <span class="checkbox-text">Tarea completada</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="formulario-footer">
+            <button type="submit" class="btn btn-guardar" id="btnGuardarTarea">✅ Crear Tarea</button>
+            <button type="button" class="btn btn-cancelar" onclick="cancelarFormulario()">❌ Cancelar</button>
+          </div>
+        </form>
+
+        <div id="listaTareasContainer"></div>
+
+        <footer class="home-footer">
+          <p>Sistema de Gestión de Tareas © <span id="footerYear"></span></p>
+          <a href="https://elmundodelatecnologiaf.vercel.app/" target="_blank" rel="noopener noreferrer" class="created-header">Created by: El Mundo De La Tecnologia</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Registro del Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('[PWA] Service Worker registrado:', reg.scope))
+          .catch(err => console.warn('[PWA] Error al registrar SW:', err));
+      });
+    }
+  </script>
+</body>
+</html>

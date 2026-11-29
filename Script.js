@@ -77,6 +77,10 @@ function goToRates() {
   window.location.href = 'precios.html';
 }
 
+function goToNotes() {
+  window.location.href = 'notas.html';
+}
+
 function switchTab(tab) {
   ['clients','devices','quotes','history','reminders'].forEach(t => {
     document.getElementById('view-' + t).classList.add('hidden');

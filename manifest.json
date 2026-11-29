@@ -37,6 +37,13 @@
       "description": "Administrar precios y productos",
       "url": "./precios.html",
       "icons": [{ "src": "assests/trabajando-en-casa.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Notas",
+      "short_name": "Notas",
+      "description": "Gestionar notas y tareas pendientes",
+      "url": "./notas.html",
+      "icons": [{ "src": "assests/trabajando-en-casa.png", "sizes": "96x96" }]
     }
   ],
   "categories": ["business", "productivity"]

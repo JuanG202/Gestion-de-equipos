@@ -1,0 +1,747 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app {
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 0;
+}
+
+/* ── Navegación entre páginas ── */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  letter-spacing: 0.2px;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: #2563eb;
+  border-color: #ffffff;
+}
+
+.nav-link.active {
+  background: #ffffff;
+  color: #2563eb;
+  border-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+/* ── Header ── */
+.header {
+  width: 100%;
+  background: #71B4DE;
+  padding: 24px 20px 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.header-title {
+  font-size: 2.5em;
+  margin: 0 0 10px 0;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  font-weight: 700;
+}
+
+.header-subtitle {
+  font-size: 1.2em;
+  margin: 0 0 25px 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 400;
+}
+
+.header-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.stat-badge {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 15px 25px;
+  min-width: 120px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-badge:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 2em;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.stat-completadas {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(5, 150, 105, 0.3) 100%);
+}
+
+.stat-pendientes {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.3) 0%, rgba(217, 119, 6, 0.3) 100%);
+}
+
+.stat-total {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(37, 99, 235, 0.3) 100%);
+}
+
+/* ── Main ── */
+.main {
+  width: 100%;
+  padding: 0 20px 40px;
+}
+
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.acciones-superiores {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.notas-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #ef4444;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ── Botón Nueva Tarea ── */
+.btn-nueva-tarea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.btn-nueva-tarea:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-nueva-tarea:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.btn-nueva-tarea-icono {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.btn-nueva-tarea-texto {
+  letter-spacing: 0.3px;
+}
+
+/* ── Formulario ── */
+.formulario-tarea {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  margin-bottom: 30px;
+  transition: box-shadow 0.3s ease;
+}
+
+.formulario-tarea:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.formulario-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px 30px;
+  color: white;
+}
+
+.formulario-titulo {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: 600;
+}
+
+.formulario-body {
+  padding: 30px;
+}
+
+.formulario-campo {
+  margin-bottom: 24px;
+}
+
+.formulario-campo:last-of-type {
+  margin-bottom: 0;
+}
+
+.formulario-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.95em;
+}
+
+.required {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.formulario-input,
+.formulario-textarea,
+.formulario-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1em;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.formulario-input:focus,
+.formulario-textarea:focus,
+.formulario-select:focus {
+  outline: none;
+  border-color: #667eea;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.formulario-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.formulario-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.formulario-checkbox {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-input {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #667eea;
+  flex-shrink: 0;
+}
+
+.checkbox-text {
+  font-weight: 500;
+  color: #374151;
+  font-size: 1em;
+}
+
+.formulario-footer {
+  display: flex;
+  gap: 15px;
+  padding: 20px 30px;
+  background-color: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  flex: 1;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-guardar {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.btn-guardar:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.btn-cancelar {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.btn-cancelar:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+/* ── Lista de Tareas ── */
+.lista-tareas {
+  width: 100%;
+}
+
+.lista-tareas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.lista-tareas-vacia {
+  background: white;
+  border-radius: 16px;
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.lista-tareas-vacia-contenido {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.lista-tareas-vacia-icono {
+  font-size: 4em;
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+.lista-tareas-vacia-titulo {
+  font-size: 1.5em;
+  color: #1f2937;
+  margin: 0 0 12px 0;
+  font-weight: 600;
+}
+
+.lista-tareas-vacia-texto {
+  font-size: 1em;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── Tarjeta de Tarea ── */
+.tarjeta-tarea {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  border-left: 4px solid #667eea;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.tarjeta-tarea:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-tarea.completada {
+  opacity: 0.75;
+  border-left-color: #10b981;
+  background: linear-gradient(to right, #f0fdf4 0%, white 5%);
+}
+
+.tarjeta-badge-completada {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+  z-index: 1;
+}
+
+.tarjeta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-right: 20px;
+}
+
+.tarjeta-titulo {
+  margin: 0;
+  color: #1f2937;
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.3;
+  flex: 1;
+  word-break: break-word;
+}
+
+.tarjeta-tarea.completada .tarjeta-titulo {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.tarjeta-acciones {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tarjeta-btn-icon {
+  background: none;
+  border: none;
+  font-size: 1.4em;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.tarjeta-btn-icon:hover {
+  background-color: #f3f4f6;
+  transform: scale(1.1);
+}
+
+.tarjeta-btn-icon:active {
+  transform: scale(0.95);
+}
+
+.tarjeta-btn-eliminar:hover {
+  background-color: #fee2e2;
+}
+
+.tarjeta-descripcion {
+  color: #4b5563;
+  line-height: 1.6;
+  word-break: break-word;
+  flex: 1;
+}
+
+.tarjeta-descripcion p {
+  margin: 0;
+  font-size: 0.95em;
+  white-space: pre-wrap;
+}
+
+.tarjeta-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.9em;
+  margin-top: auto;
+}
+
+.tarjeta-tecnico {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.tarjeta-fecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+}
+
+.tarjeta-icono {
+  font-size: 1.1em;
+  flex-shrink: 0;
+}
+
+.tarjeta-tecnico-nombre {
+  font-size: 0.95em;
+}
+
+.tarjeta-fecha-texto {
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.tarjeta-fecha-edicion {
+  font-size: 0.85em;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ── Footer ── */
+.home-footer {
+  background: #2c3e50;
+  color: white;
+  padding: 24px 20px;
+  text-align: center;
+  margin-top: 60px;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.home-footer p {
+  margin: 8px 0;
+  font-size: 14px;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.home-footer p:first-child {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.created-header {
+  text-decoration: none;
+  color: white;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .header-title {
+    font-size: 2em;
+  }
+
+  .header-subtitle {
+    font-size: 1em;
+  }
+
+  .header-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .stat-badge {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .main {
+    padding: 0 15px 30px;
+  }
+
+  .acciones-superiores {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-nueva-tarea {
+    width: 100%;
+    padding: 16px 28px;
+    font-size: 1em;
+  }
+
+  .formulario-header {
+    padding: 18px 20px;
+  }
+
+  .formulario-titulo {
+    font-size: 1.3em;
+  }
+
+  .formulario-body {
+    padding: 20px;
+  }
+
+  .formulario-footer {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .lista-tareas-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .lista-tareas-vacia {
+    padding: 40px 20px;
+  }
+
+  .lista-tareas-vacia-icono {
+    font-size: 3em;
+  }
+
+  .lista-tareas-vacia-titulo {
+    font-size: 1.3em;
+  }
+
+  .tarjeta-tarea {
+    padding: 20px;
+  }
+
+  .tarjeta-titulo {
+    font-size: 1.2em;
+  }
+
+  .tarjeta-header {
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 0;
+  }
+
+  .tarjeta-acciones {
+    align-self: flex-end;
+  }
+
+  .tarjeta-badge-completada {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: -8px;
+  }
+
+  .home-footer {
+    padding: 20px 16px;
+    margin-top: 40px;
+    border-radius: 0;
+  }
+
+  .home-footer p {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+
+  .home-footer p:first-child {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lista-tareas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-footer {
+    padding: 18px 12px;
+    margin-top: 30px;
+  }
+
+  .home-footer p {
+    font-size: 12px;
+    margin: 5px 0;
+  }
+
+  .home-footer p:first-child {
+    font-size: 13px;
+  }
+}
