@@ -345,6 +345,7 @@
 
 
 <script>
+
 /* ───────── SIN LOGIN ───────── */
 
 /* ───────── TABS ───────── */
@@ -363,23 +364,28 @@ function formatearValor(input) {
 }
 
 function bloquearCaracteresInvalidos(e) {
-  if (!/[0-9]/.test(e.key) && !['Backspace','ArrowLeft','ArrowRight','Delete'].includes(e.key)) {
+  if (!/[0-9]/.test(e.key) &&
+      !['Backspace','ArrowLeft','ArrowRight','Delete'].includes(e.key)) {
     e.preventDefault();
   }
 }
 
 function getRaw(id) {
-  return parseFloat(document.getElementById(id).value.replace(/\./g,'')) || 0;
+  return parseFloat(
+    document.getElementById(id).value.replace(/\./g, '')
+  ) || 0;
 }
 
 function fmt(n) {
-  return n.toLocaleString('es-CO');
+  return Number(n || 0).toLocaleString('es-CO');
 }
 
 /* ───────── PREVIEW PRODUCTO ───────── */
+
 function actualizarPreviewProducto() {
   const costo = getRaw('prodCosto');
   const margen = parseFloat(document.getElementById('margenPct').value) || 15;
+
   const venta = costo * (1 + margen / 100);
 
   document.getElementById('margenLabel').textContent = margen;
@@ -391,25 +397,45 @@ function actualizarPreviewProducto() {
 }
 
 /* ───────── SERVICIOS ───────── */
+
 async function agregarServicio() {
+
   const nombre = document.getElementById('svcNombre').value.trim();
   const precio = getRaw('svcPrecio');
-  const sesion = JSON.parse(localStorage.getItem('cf_sesion'));
 
   if (!nombre || precio <= 0) return;
 
-  await fetch('https://control-backend-kappa.vercel.app/api/servicios', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ nombre, precio, userId: sesion.id })
-  });
+  const res = await fetch(
+    'https://control-backend-kappa.vercel.app/api/servicios',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        nombre,
+        precio
+      })
+    }
+  );
 
-  location.reload();
+  if (!res.ok) {
+    console.error('Error guardando servicio');
+    return;
+  }
+
+  document.getElementById('svcNombre').value = '';
+  document.getElementById('svcPrecio').value = '';
+
+  await renderServicios();
 }
 
 async function renderServicios() {
-  const sesion = JSON.parse(localStorage.getItem('cf_sesion'));
-  const res = await fetch(`https://control-backend-kappa.vercel.app/api/servicios/${sesion.id}`);
+
+  const res = await fetch(
+    'https://control-backend-kappa.vercel.app/api/servicios'
+  );
+
   const lista = await res.json();
 
   const tbody = document.getElementById('tablaServicios');
@@ -418,48 +444,56 @@ async function renderServicios() {
   counter.textContent = lista.length + " servicios";
 
   tbody.innerHTML = lista.length
-    ? lista.map((s,i)=>`
+    ? lista.map((s, i) => `
         <tr>
-          <td>${i+1}</td>
+          <td>${i + 1}</td>
           <td>${s.nombre}</td>
           <td style="text-align:right">$${fmt(s.precio)}</td>
           <td></td>
-        </tr>`).join('')
-    : `<tr><td colspan="4">Sin servicios</td></tr>`;
+        </tr>
+      `).join('')
+    : `
+      <tr>
+        <td colspan="4">Sin servicios</td>
+      </tr>
+    `;
 }
 
 /* ───────── PRODUCTOS ───────── */
-console.log("CLICK agregar producto");
+
 async function agregarProducto() {
+
   const nombre = document.getElementById('prodNombre').value.trim();
-  const costo  = getRaw('prodCosto');
+  const costo = getRaw('prodCosto');
   const margen = parseFloat(document.getElementById('margenPct').value) || 15;
-  const sesion = JSON.parse(localStorage.getItem('cf_sesion'));
 
   if (!nombre || costo <= 0) return;
 
   const precioVenta = costo * (1 + margen / 100);
 
-  const res = await fetch('https://gestion-de-equipos-back.vercel.app/api/productos', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      nombre,
-      costo,
-      precioVenta,
-      margen,
-      userId: sesion.id
-    })
-  });
+  const res = await fetch(
+    'https://gestion-de-equipos-back.vercel.app/api/productos',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        nombre,
+        costo,
+        precioVenta,
+        margen
+      })
+    }
+  );
 
   if (!res.ok) {
-    console.error("Error guardando producto");
+    console.error('Error guardando producto');
     return;
   }
 
- 
   document.getElementById('prodNombre').value = '';
-  document.getElementById('prodCosto').value  = '';
+  document.getElementById('prodCosto').value = '';
 
   actualizarPreviewProducto();
 
@@ -467,8 +501,11 @@ async function agregarProducto() {
 }
 
 async function renderProductos() {
-  const sesion = JSON.parse(localStorage.getItem('cf_sesion'));
-  const res = await fetch(`https://gestion-de-equipos-back.vercel.app/api/productos/${sesion.id}`);
+
+  const res = await fetch(
+    'https://gestion-de-equipos-back.vercel.app/api/productos'
+  );
+
   const lista = await res.json();
 
   const tbody = document.getElementById('tablaProductos');
@@ -477,33 +514,29 @@ async function renderProductos() {
   counter.textContent = lista.length + " productos";
 
   tbody.innerHTML = lista.length
-    ? lista.map((p,i)=>`
+    ? lista.map((p, i) => `
         <tr>
-          <td>${i+1}</td>
+          <td>${i + 1}</td>
           <td>${p.nombre}</td>
           <td style="text-align:right">$${fmt(p.costo)}</td>
           <td style="text-align:right">$${fmt(p.precioVenta)}</td>
           <td style="text-align:center">+${p.margen}%</td>
           <td></td>
-        </tr>`).join('')
-    : `<tr><td colspan="6">Sin productos</td></tr>`;
+        </tr>
+      `).join('')
+    : `
+      <tr>
+        <td colspan="6">Sin productos</td>
+      </tr>
+    `;
 }
 
 /* ───────── INIT ───────── */
+
 renderServicios();
 renderProductos();
 actualizarPreviewProducto();
-</script>
 
-<!-- Registro del Service Worker -->
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then(reg => console.log('[PWA] Service Worker registrado:', reg.scope))
-        .catch(err => console.warn('[PWA] Error al registrar SW:', err));
-    });
-  }
 </script>
 
 </body>
