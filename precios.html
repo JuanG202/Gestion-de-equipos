@@ -472,7 +472,7 @@ async function agregarProducto() {
   const precioVenta = costo * (1 + margen / 100);
 
   const res = await fetch(
-    'https://gestion-de-equipos-back.vercel.app/api/productos',
+    'https://control-backend-kappa.vercel.app/api/productos',
     {
       method: 'POST',
       headers: {
@@ -503,7 +503,7 @@ async function agregarProducto() {
 async function renderProductos() {
 
   const res = await fetch(
-    'https://gestion-de-equipos-back.vercel.app/api/productos'
+    'https://control-backend-kappa.vercel.app/api/productos'
   );
 
   const lista = await res.json();
