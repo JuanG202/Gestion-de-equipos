@@ -292,18 +292,57 @@ async function eliminarTarea(id) {
 }
 
 async function toggleCompletada(id) {
+
   try {
+
     mostrarError('');
-    const updated = await notasRequest(`/${encodeURIComponent(id)}/toggle`, {
-      method: 'PATCH',
-      body: JSON.stringify({})
-    });
+
+    // Buscar la tarea seleccionada
+    const tareaActual = tareas.find(t => t.id === id);
+
+    if (!tareaActual) {
+      mostrarError('No se encontró la tarea seleccionada.');
+      return;
+    }
+
+    // Cambiar el estado actual
+    const nuevoEstado = !tareaActual.completada;
+
+    // Actualizar utilizando la ruta PUT existente
+    const updated = await notasRequest(
+      `/${encodeURIComponent(id)}`,
+      {
+        method: 'PUT',
+        body: JSON.stringify({
+          completada: nuevoEstado
+        })
+      }
+    );
+
+    // Normalizar la respuesta del backend
     const norm = normalizeTarea(updated);
-    tareas = tareas.map(t => (t.id === id ? norm : t));
+
+    // Actualizar la tarea en pantalla
+    tareas = tareas.map(t =>
+      t.id === id ? norm : t
+    );
+
+    // Actualizar tarjetas y estadísticas
     renderListaTareas();
+
+    console.log(
+      'Estado actualizado correctamente:',
+      nuevoEstado
+    );
+
   } catch (err) {
+
+    console.error('Error al cambiar estado:', err);
+
     mostrarError(err.message);
+
   }
+
 }
 
 document.addEventListener('DOMContentLoaded', () => {
